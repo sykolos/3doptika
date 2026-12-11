@@ -1,25 +1,19 @@
 const holidayHours = document.getElementById('holiday-hours');
 const holidayHoursEnd = Date.parse('2027-01-05T00:00:00+01:00');
-const holidayHoursDismissed = 'holiday-hours-2026-dismissed';
 
-if (typeof holidayHours?.showModal === 'function' && Date.now() < holidayHoursEnd) {
-  let dismissed = false;
-  try {
-    dismissed = sessionStorage.getItem(holidayHoursDismissed) === 'true';
-  } catch {
-    // The notice can still open and close if browser storage is blocked.
-  }
+if (typeof holidayHours?.showModal === 'function') {
+  const showHolidayHours = () => {
+    if (Date.now() >= holidayHoursEnd) {
+      holidayHours.close();
+    } else if (!holidayHours.open) {
+      holidayHours.showModal();
+    }
+  };
 
-  if (!dismissed) {
-    holidayHours.addEventListener('close', () => {
-      try {
-        sessionStorage.setItem(holidayHoursDismissed, 'true');
-      } catch {
-        // Dismissal still works on the current page.
-      }
-    });
-    holidayHours.showModal();
-  }
+  showHolidayHours();
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) showHolidayHours();
+  });
 }
 
 const mobileNav = document.querySelector('.mobile-nav');

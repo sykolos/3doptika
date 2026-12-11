@@ -247,6 +247,7 @@
 
 
 
+@include('_includes.holiday-hours')
 @endsection
 
 @section('script_tags')
