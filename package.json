@@ -1,20 +1,21 @@
 {
     "private": true,
     "scripts": {
-        "dev": "mix",
-        "watch": "mix watch",
-        "staging": "NODE_ENV=staging mix",
-        "prod": "mix --production",
+        "dev": "node scripts/build-assets.js && php vendor/bin/jigsaw build local",
+        "watch": "node scripts/build-assets.js --watch",
+        "staging": "node scripts/build-assets.js && php vendor/bin/jigsaw build staging",
+        "prod": "npm run build:assets && php vendor/bin/jigsaw build production",
         "production": "npm run prod",
+        "build:assets": "node scripts/build-assets.js --production",
         "test": "node --test tests/*.test.mjs && php tests/content.php && php tests/quote-endpoint.php",
         "test:build": "php tests/build.php",
         "fetch": "node scripts/fetch-wp-posts.js && node scripts/fetch-wp-services.js && node scripts/fetch-wp-faq.js && node scripts/fetch-wp-testimonials.js",
-        "build": "npm run fetch && node scripts/generate-blog-posts.js && npm run prod && ./vendor/bin/jigsaw build production"
+        "build": "npm run fetch && node scripts/generate-blog-posts.js && npm run prod"
     },
     "devDependencies": {
-        "laravel-mix": "^6.0.39",
-        "laravel-mix-jigsaw": "^2.0.0",
-        "sass": "^1.97.1",
-        "sass-loader": "^12.1.0"
+        "autoprefixer": "^10.4.0",
+        "esbuild": "^0.28.0",
+        "postcss": "^8.5.0",
+        "sass": "^1.97.1"
     }
 }

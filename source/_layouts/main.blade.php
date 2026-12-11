@@ -3,7 +3,6 @@
     <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex, nofollow">
     <!-- Favicon -->
 <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg">
@@ -17,7 +16,8 @@
 
 <meta name="theme-color" content="#ffffff">
 
-    <link rel="canonical" href="{{ $page->baseUrl }}{{ $page->getUrl() }}">
+    @php($canonicalUrl = rtrim($page->getUrl(), '/') . '/')
+    <link rel="canonical" href="{{ $canonicalUrl }}">
     <title>
         {{ $page->title ?? trim($__env->yieldContent('title')) ?? '3D Optika Vác' }}
         – 3D Optika Vác – Ahol a látás élménnyé válik!
@@ -29,7 +29,7 @@
     <meta property="og:description"
           content="{{ $page->description ?? trim($__env->yieldContent('description')) ?? '3D Optika Vác – Ahol a látás élménnyé válik.' }}">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ $page->baseUrl }}{{ $page->getUrl() }}">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:image" content="{{ $page->baseUrl }}/assets/images/3doptika_front.jpg">
 
     @yield('script_tags')

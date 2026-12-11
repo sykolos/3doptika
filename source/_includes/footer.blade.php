@@ -10,7 +10,7 @@
         <img src="/assets/images/icons/instagram.svg" alt="">
       </a>
 
-      <a href="#" aria-label="Facebook" class="socialBtn">
+      <a href="https://www.facebook.com/3doptika" aria-label="Facebook" class="socialBtn">
         <img src="/assets/images/icons/facebook.svg" alt="">
       </a>
     </div>

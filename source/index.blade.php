@@ -1,6 +1,6 @@
 @extends('_layouts.main')
 
-@section('title', 'Fóoldal')
+@section('title', 'Főoldal')
 
 @section('content')
 
@@ -257,7 +257,7 @@ echo json_encode([
   "@context" => "https://schema.org",
   "@type" => "OpticalStore",
   "name" => "3D Optika",
-  "url" => "https://3doptika.hu",
+  "url" => $page->baseUrl . '/',
   "telephone" => "+36304285041",
   "address" => [
       "@type" => "PostalAddress",
@@ -266,7 +266,7 @@ echo json_encode([
       "postalCode" => "2600",
       "addressCountry" => "HU"
   ],
-  "openingHours" => "Mo-Fr 09:00-17:30",
+  "openingHours" => ["Tu-Fr 09:00-17:30", "Sa 08:00-12:00"],
   "sameAs" => [
       "https://maps.app.goo.gl/fCmHAjTPPhfJQ98j6"
   ],

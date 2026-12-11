@@ -150,3 +150,36 @@ if (banner && accept && reject) {
   });
 
 }
+
+document.addEventListener('click', event => {
+  const link = event.target?.closest?.('a[data-ga-event]');
+  if (link) window.gtag?.('event', link.dataset.gaEvent);
+});
+
+const pendingCallback = 'ga4-pending-callback';
+const callbackForm = document.querySelector('.callback__form');
+
+callbackForm?.addEventListener('submit', () => {
+  if (!window.gtag) return;
+
+  try {
+    sessionStorage.setItem(pendingCallback, window.location.pathname);
+  } catch {
+    // The form still submits when browser storage is unavailable.
+  }
+});
+
+const callbackStatuses = new URLSearchParams(window.location.search).getAll('sent');
+const callbackStatus = callbackStatuses[callbackStatuses.length - 1];
+if (callbackStatus !== undefined && window.gtag) {
+  try {
+    const submittedFrom = sessionStorage.getItem(pendingCallback);
+    sessionStorage.removeItem(pendingCallback);
+
+    if (callbackStatus === '1' && submittedFrom === window.location.pathname) {
+      window.gtag('event', 'generate_lead', { lead_source: 'callback_form' });
+    }
+  } catch {
+    // Analytics is optional when browser storage is unavailable.
+  }
+}

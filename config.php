@@ -4,7 +4,7 @@ $loadContent = require __DIR__ . '/scripts/load-content.php';
 
 return [
     'production' => false,
-    'baseUrl' => 'https://test.3doptika.hu',
+    'baseUrl' => 'https://3doptika.hu',
     'siteName' => getenv('SITE_NAME'),
     'description' => 'Ahol a látás élménnyé válik!',
 

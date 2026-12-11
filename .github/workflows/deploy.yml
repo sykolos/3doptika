@@ -21,7 +21,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
 
       - name: Install PHP deps
@@ -43,8 +43,8 @@ jobs:
       - name: Generate blog post blades
         run: node scripts/generate-blog-posts.js
 
-      - name: Build assets (Mix)
-        run: npm run prod
+      - name: Build CSS and JavaScript
+        run: npm run build:assets
 
       - name: Build Jigsaw (production)
         run: ./vendor/bin/jigsaw build production
@@ -93,7 +93,7 @@ jobs:
             read_remote_files
           fi
 
-          site=https://www.3doptika.hu
+          site=https://3doptika.hu
           for file in index.html assets/build/mix-manifest.json; do
             name=${file##*/}
             curl -fsSL --max-time 25 -H 'Cache-Control: no-cache' \

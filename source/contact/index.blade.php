@@ -16,7 +16,8 @@
     </span>
     <div class="contactInfo__text">
       2600 Vác,<br>
-      Dr. Csányi László körút 42.
+      Dr. Csányi László körút 42.<br>
+      <a class="contactInfo__link" href="https://maps.google.com/?daddr=3D+Optika%2C+V%C3%A1c%2C+Dr.+Cs%C3%A1nyi+L%C3%A1szl%C3%B3+k%C3%B6r%C3%BAt+42" data-ga-event="get_directions">Útvonaltervezés</a>
     </div>
   </div>
 
@@ -25,7 +26,7 @@
       <img src="/assets/images/icons/email.svg" alt="">
     </span>
     <div class="contactInfo__text">
-      <a class="contactInfo__link" href="mailto:info@3doptika.hu">
+      <a class="contactInfo__link" href="mailto:info@3doptika.hu" data-ga-event="click_email">
         info@3doptika.hu
       </a>
     </div>
@@ -35,7 +36,7 @@
       <img src="/assets/images/icons/phone.svg" alt="">
     </span>
     <div class="contactInfo__text">
-      <a class="contactInfo__link" href="tel:+36304285041">
+      <a class="contactInfo__link" href="tel:+36304285041" data-ga-event="click_phone">
         +36 30 428 50 41
       </a>
     </div>
@@ -122,7 +123,7 @@
   "@context": "https://schema.org",
   "@type": "ContactPage",
   "name": "Kapcsolat – 3D Optika",
-  "url": "https://3doptika.hu/kapcsolat"
+  "url": "{{ rtrim($page->getUrl(), '/') . '/' }}"
 }
 </script>
 @endsection

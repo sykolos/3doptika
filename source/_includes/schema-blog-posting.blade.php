@@ -4,7 +4,7 @@
   "@type": "BlogPosting",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "{{ $page->getUrl() }}"
+    "@id": "{{ rtrim($page->getUrl(), '/') . '/' }}"
   },
   "headline": "{{ strip_tags($page->title) }}",
   "datePublished": "{{ date('c', $page->date) }}",
