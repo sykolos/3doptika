@@ -80,9 +80,16 @@ jobs:
 
           sshpass -p "$SSH_PASSWORD" scp -P "$PORT" site.tgz "$USER@$HOST:$TARGET_PATH/site.tgz"
 
-          sshpass -p "$SSH_PASSWORD" ssh -p "$PORT" "$USER@$HOST" "
+          deployment_output=$(sshpass -p "$SSH_PASSWORD" ssh -p "$PORT" "$USER@$HOST" "
             cd '$TARGET_PATH' &&
             find . -mindepth 1 -maxdepth 1 ! -name 'site.tgz' -exec rm -rf {} + &&
             tar -xzf site.tgz &&
-            rm site.tgz
-          "
+            test -s index.html &&
+            rm site.tgz &&
+            printf '%s\\n' 'Deployment confirmed'
+          ")
+          printf '%s\n' "$deployment_output"
+          if ! grep -Fxq 'Deployment confirmed' <<< "$deployment_output"; then
+            echo '::error::The hosting server did not confirm that the site was unpacked.'
+            exit 1
+          fi
