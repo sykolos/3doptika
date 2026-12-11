@@ -62,5 +62,6 @@
     </div>
     
     @include('_includes.footer')
+    @include('_includes.holiday-hours')
     </body>
 </html>

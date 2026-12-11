@@ -1,0 +1,48 @@
+.holiday-hours
+  width: min(42rem, calc(100% - 2rem))
+  max-height: calc(100% - 2rem)
+  padding: clamp(1.75rem, 6vw, 3rem)
+  border: 1px solid $line
+  border-radius: $radius-lg
+  background: linear-gradient(160deg, #eef8ff 0%, #fff 60%)
+  box-shadow: $shadow-soft
+  color: $navy
+  text-align: center
+
+  &::backdrop
+    background: rgba(3, 25, 45, 0.62)
+
+  &__snowflakes
+    margin-bottom: 0.75rem
+    color: $blue
+    font-size: 1.8rem
+    line-height: 1
+
+    span
+      font-size: 3.2rem
+      vertical-align: middle
+
+  h2
+    margin: 0 0 1rem
+    font-size: clamp(1.8rem, 6vw, 2.5rem)
+    line-height: 1.2
+
+  p
+    margin: 0 0 1rem
+    font-size: 1.35rem
+    line-height: 1.5
+
+  &__closure
+    padding: 0.8rem
+    border-radius: $radius-sm
+    background: #e6f3fb
+    color: $navy
+
+  .btn
+    margin-top: 0.5rem
+    padding: 0.8rem 1.8rem
+    font-size: 1.25rem
+
+    &:focus-visible
+      outline: 2px solid $navy
+      outline-offset: 3px
