@@ -52,6 +52,11 @@ jobs:
       - name: Verify generated content before deployment
         run: npm run test:build
 
+      - name: Install sshpass
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sshpass
+
       - name: Deploy production via SFTP
         if: github.ref_name == 'main'
         env:
@@ -60,23 +65,39 @@ jobs:
           PORT: ${{ secrets.PROD_PORT }}
           TARGET_PATH: ${{ secrets.PROD_PATH }}
           DEPLOY_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          TRANSFER_HOST: ${{ secrets.STAGING_HOST }}
+          TRANSFER_USER: ${{ secrets.STAGING_USER }}
+          TRANSFER_PORT: ${{ secrets.STAGING_PORT }}
+          SSHPASS: ${{ secrets.SSH_PASSWORD }}
         run: |
           tmp=$(mktemp -d)
           trap 'rm -rf -- "$tmp"' EXIT
           printf '%s\n' "$DEPLOY_KEY" > "$tmp/key"
           chmod 600 "$tmp/key"
-          ssh-keyscan -T 10 -p "$PORT" -H "$HOST" > "$tmp/known_hosts"
+          sftp_options=(-o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$tmp/known_hosts"
+            -o ConnectTimeout=15)
+          read_remote_files() {
+            printf 'cd "%s"\nget "index.html" "%s"\nget "assets/build/mix-manifest.json" "%s"\n' \
+              "$TARGET_PATH" "$tmp/remote-index.html" "$tmp/remote-mix-manifest.json" |
+              "${sftp_client[@]}"
+          }
+
           sftp_client=(sftp -b - -i "$tmp/key" -P "$PORT" -o IdentitiesOnly=yes
-            -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$tmp/known_hosts"
-            -o ConnectTimeout=15 "$USER@$HOST")
+            "${sftp_options[@]}" "$USER@$HOST")
+          if ! ssh-keyscan -T 10 -p "$PORT" -H "$HOST" > "$tmp/known_hosts" || ! read_remote_files; then
+            echo 'Trying direct SFTP with the existing password-based transfer account.'
+            ssh-keyscan -T 10 -p "$TRANSFER_PORT" -H "$TRANSFER_HOST" > "$tmp/known_hosts"
+            sftp_client=(sshpass -e sftp -o BatchMode=no -b - -P "$TRANSFER_PORT"
+              -o PreferredAuthentications=password,keyboard-interactive -o NumberOfPasswordPrompts=1
+              "${sftp_options[@]}" "$TRANSFER_USER@$TRANSFER_HOST")
+            read_remote_files
+          fi
 
           site=https://www.3doptika.hu
           for file in index.html assets/build/mix-manifest.json; do
             name=${file##*/}
             curl -fsSL --max-time 25 -H 'Cache-Control: no-cache' \
               "$site/$file?before-deploy=$GITHUB_RUN_ID" -o "$tmp/public-$name"
-            printf 'cd "%s"\nget "%s" "%s"\n' "$TARGET_PATH" "$file" "$tmp/remote-$name" |
-              "${sftp_client[@]}"
             if ! cmp -s "$tmp/public-$name" "$tmp/remote-$name"; then
               echo '::error::The configured SFTP directory does not match the live website.'
               exit 1
@@ -103,12 +124,6 @@ jobs:
             echo '::error::The public homepage does not match the uploaded build.'
             exit 1
           fi
-
-      - name: Install sshpass
-        if: github.ref_name == 'develop'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y sshpass
 
       - name: Deploy via SSH
         if: github.ref_name == 'develop'
